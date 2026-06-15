@@ -77,10 +77,7 @@ export default function Header() {
                         <span className="spinner-border spinner-border-sm text-secondary" role="status" />
                     ) : user ? (
                         <>
-                            <a
-                                style={{ cursor: "pointer" }}
-                                onClick={() => window.location.assign("https://chiketools.com/user-profile-setup")}
-                            >
+                            <a href="https://chiketools.com/user-profile-setup">
                                 ようこそ <strong>{profile?.username ?? "名無し"}</strong> さん
                             </a>
                             <a

@@ -33,13 +33,9 @@ export default function MobileMenu({
                     ) : user ? (
                         <>
                             <li>
-                                <a
-                                    className="d-block mb-2"
-                                    style={{ cursor: "pointer" }}
-                                    onClick={() => window.location.assign("https://chiketools.com/user-profile-setup")}
-                                >
-                                    ようこそ <strong>{profile?.username}</strong> さん
-                                </a>
+                            <a href="https://chiketools.com/user-profile-setup" className="d-block mb-2">
+                                ようこそ <strong>{profile?.username ?? "名無し"}</strong> さん
+                            </a>
                             </li>
 
                             <li>
