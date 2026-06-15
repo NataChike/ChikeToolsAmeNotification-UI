@@ -31,6 +31,7 @@ export default function Header() {
                     fetchProfile(session.user.id);
                 } else {
                     setProfile(null);
+                    setLoading(false);
                 }
             }
         );
