@@ -8,7 +8,7 @@ export async function getPrefectures(): Promise<string[]> {
 
 export type City = {
     city: string;
-    city_code: number;
+    city_code: string;
 };
 
 export async function getCities(prefecture: string): Promise<City[]> {

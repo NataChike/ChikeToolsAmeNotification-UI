@@ -1,7 +1,7 @@
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export type NotificationSettingRequest = {
-    city_code: number;
+    city_code: string;
     notify_day: number | null;
     notify_time: string | null;
     pickup_notification_enable: boolean;

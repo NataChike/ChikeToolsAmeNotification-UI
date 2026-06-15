@@ -11,7 +11,7 @@ type Props = {
 
 export default function NotificationForm({ token }: Props) {
     const [prefecture, setPrefecture] = useState("");
-    const [cityCode, setCityCode] = useState<number | null>(null);
+    const [cityCode, setCityCode] = useState<string | null>(null);
     const [notifyDay, setNotifyDay] = useState<number>(0);
     const [notifyTime, setNotifyTime] = useState("07:00");
     const [ameEnabled, setAmeEnabled] = useState(true);
@@ -21,7 +21,7 @@ export default function NotificationForm({ token }: Props) {
     useEffect(() => {
         getNotificationSetting(token)
             .then((data) => {
-                if (data.city_code) setCityCode(data.city_code);
+                if (data.city_code) setCityCode(String(data.city_code));
                 if (data.notify_day !== null) setNotifyDay(data.notify_day ?? 0);
                 if (data.notify_time) setNotifyTime(data.notify_time.slice(0, 5));
                 setAmeEnabled(data.ame_notification_enable);
@@ -69,7 +69,7 @@ export default function NotificationForm({ token }: Props) {
                 selectedPrefecture={prefecture}
                 selectedCityCode={cityCode}
                 onPrefectureChange={setPrefecture}
-                onCityChange={(city: City) => setCityCode(city.city_code)}
+                onCityChange={(city: City) => setCityCode(String(city.city_code))}
             />
 
             <div className="mb-3">
