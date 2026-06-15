@@ -80,12 +80,12 @@ export default function Header() {
                             <a href="https://chiketools.com/user-profile-setup">
                                 ようこそ <strong>{profile?.username ?? "名無し"}</strong> さん
                             </a>
-                            <a
+                            <span
                                 className="logout-text"
                                 onClick={handleLogout}
                             >
                                 ログアウト
-                            </a>
+                            </span>
                         </>
                     ) : (
                         <a href="https://chiketools.com/login">ログイン</a>

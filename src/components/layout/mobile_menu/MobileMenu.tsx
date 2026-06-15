@@ -39,12 +39,12 @@ export default function MobileMenu({
                             </li>
 
                             <li>
-                                <a
+                                <span
                                     className="logout-text"
                                     onClick={handleLogout}
                                 >
                                     ログアウト
-                                </a>
+                                </span>
                             </li>
                         </>
                     ) : (
