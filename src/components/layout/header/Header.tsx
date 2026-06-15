@@ -2,18 +2,21 @@ import { useEffect, useState } from "react";
 import "./Header.css";
 import MobileMenu from "../mobile_menu/MobileMenu";
 import { supabase } from "../../../lib/supabase";
+import type { User } from "@supabase/supabase-js";
 import type { UserProfile } from "../../../contexts/AuthContextValue";
 
 
 export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [profile, setProfile] = useState<UserProfile | null>(null)
+    const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         // まず現在のセッションを取得（復元済みならすぐ返る）
         supabase.auth.getSession().then(({ data: { session } }) => {
             if (session?.user) {
+                setUser(session.user);
                 fetchProfile(session.user.id);
             } else {
                 setLoading(false);
@@ -23,6 +26,7 @@ export default function Header() {
         // セッション変化（ログイン・ログアウト）も監視
         const { data: { subscription } } = supabase.auth.onAuthStateChange(
             (_event, session) => {
+                setUser(session?.user ?? null);
                 if (session?.user) {
                     fetchProfile(session.user.id);
                 } else {
@@ -71,21 +75,23 @@ export default function Header() {
 
                     {loading ? (
                         <span className="spinner-border spinner-border-sm text-secondary" role="status" />
-                    ) : (
+                    ) : user ? (
                         <>
-                            <span
+                            <a
                                 style={{ cursor: "pointer" }}
-                                onClick={() => window.location.href="/user-profile-setup"}
+                                onClick={() => window.location.assign("https://chiketools.com/user-profile-setup")}
                             >
                                 ようこそ <strong>{profile?.username ?? "名無し"}</strong> さん
-                            </span>
-                            <span
+                            </a>
+                            <a
                                 className="logout-text"
                                 onClick={handleLogout}
                             >
                                 ログアウト
-                            </span>
+                            </a>
                         </>
+                    ) : (
+                        <a href="https://chiketools.com/login">ログイン</a>
                     )}
 
                     <a href="https://chiketools.com/manager-profile">
@@ -116,6 +122,7 @@ export default function Header() {
             <MobileMenu
                 isOpen={isMenuOpen}
                 onClose={() => setIsMenuOpen(false)}
+                user={user}
                 profile={profile}
                 loading={loading}
             />

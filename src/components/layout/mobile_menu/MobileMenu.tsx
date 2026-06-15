@@ -1,11 +1,12 @@
 import "./MobileMenu.css";
 import { supabase } from "../../../lib/supabase";
 import type { UserProfile } from "../../../contexts/AuthContextValue";
-
+import type { User } from "@supabase/supabase-js";
 
 type MobileMenuProps = {
     isOpen: boolean;
     onClose: () => void;
+    user: User | null;
     profile: UserProfile | null;
     loading: boolean;
 };
@@ -13,6 +14,7 @@ type MobileMenuProps = {
 export default function MobileMenu({
     isOpen,
     onClose,
+    user,
     profile,
     loading
 }: MobileMenuProps) {
@@ -28,27 +30,31 @@ export default function MobileMenu({
                         <li>
                             <span className="spinner-border spinner-border-sm text-secondary" role="status" />
                         </li>
-                    ) : (
+                    ) : user ? (
                         <>
                             <li>
-                                <span
+                                <a
                                     className="d-block mb-2"
                                     style={{ cursor: "pointer" }}
-                                    onClick={() => { window.location.href="/user-profile-setup"; onClose(); }}
+                                    onClick={() => window.location.assign("https://chiketools.com/user-profile-setup")}
                                 >
                                     ようこそ <strong>{profile?.username}</strong> さん
-                                </span>
+                                </a>
                             </li>
 
                             <li>
-                                <span
+                                <a
                                     className="logout-text"
                                     onClick={handleLogout}
                                 >
                                     ログアウト
-                                </span>
+                                </a>
                             </li>
                         </>
+                    ) : (
+                        <li>
+                            <a href="https://chiketools.com/login" onClick={onClose}>ログイン</a>
+                        </li>
                     )}
                     <li>
                         <a href="https://chiketools.com/manager-profile">
