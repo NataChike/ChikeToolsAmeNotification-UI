@@ -3,7 +3,6 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import { supabase } from "./lib/supabase";
 import Dashboard from "./pages/dashboard/Dashboard";
 import Setting from "./pages/setting/Setting";
-import SetUp from "./pages/setup/SetUp";
 import About from "./pages/about/About";
 
 type AuthState = "loading" | "authenticated" | "unauthenticated";
@@ -49,7 +48,6 @@ export default function Router() {
                     <Route path="/" element={<Navigate to="/dashboard" replace />} />
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/setting" element={<Setting />} />
-                    <Route path="/setup" element={<SetUp />} />
                     <Route path="/about" element={<About />} />
                     <Route path="*" element={<Navigate to="/dashboard" replace />} />
                 </>
