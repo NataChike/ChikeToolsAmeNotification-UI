@@ -38,7 +38,6 @@ export default function Dashboard() {
                 const { data: weatherRow } = await supabase
                     .from("weather_cache")
                     .select("*")
-                    .eq("city_code", String(setting.city_code))
                     .maybeSingle();
                 console.log("weatherRow",weatherRow);
                 if (weatherRow) setWeather(weatherRow);
