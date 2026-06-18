@@ -3,20 +3,20 @@ import "./Dashboard.css";
 import WeatherCard from "../../components/layout/weatherCard/WeatherCard";
 import { supabase } from "../../lib/supabase";
 import { getNotificationSetting } from "../../api/notification-setting-api";
-import { getCities } from "../../api/weather-api";
+import { getCities, getWeather, type Weather } from "../../api/weather-api";
 
-type WeatherData = {
-    today_telop: string | null;
-    today_chance_of_rain: Record<string, string> | null;
-    tomorrow_telop: string | null;
-    tomorrow_chance_of_rain: Record<string, string> | null;
-    day_after_tomorrow_telop: string | null;
-    day_after_tomorrow_chance_of_rain: Record<string, string> | null;
-};
+// type WeatherData = {
+//     today_telop: string | null;
+//     today_chance_of_rain: Record<string, string> | null;
+//     tomorrow_telop: string | null;
+//     tomorrow_chance_of_rain: Record<string, string> | null;
+//     day_after_tomorrow_telop: string | null;
+//     day_after_tomorrow_chance_of_rain: Record<string, string> | null;
+// };
 
 export default function Dashboard() {
     const [cityName, setCityName] = useState<string | null>(null);
-    const [weather, setWeather] = useState<WeatherData | null>(null);
+    const [weather, setWeather] = useState<Weather | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
@@ -35,11 +35,13 @@ export default function Dashboard() {
                 console.log("city_code", String(setting.city_code))
 
                 // 都市名を取得（prefecture情報がないので city_code からキャッシュを引く）
-                const { data: weatherRow } = await supabase
-                    .from("weather_cache")
-                    .select("*")
-                    .maybeSingle();
-                console.log("weatherRow",weatherRow);
+                // const { data: weatherRow } = await supabase
+                //     .from("weather_cache")
+                //     .select("*")
+                //     .maybeSingle();
+                // console.log("weatherRow",weatherRow);
+                const weatherRow = await getWeather(setting.city_code);
+                console.log(weatherRow);
                 if (weatherRow) setWeather(weatherRow);
 
                 // 都市名を特定（全都市リストから逆引き）

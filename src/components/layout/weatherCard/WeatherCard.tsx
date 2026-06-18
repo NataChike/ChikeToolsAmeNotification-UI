@@ -3,7 +3,7 @@ import "./WeatherCard.css";
 type Props = {
     label: string;
     telop: string | null;
-    chance_of_rain: Record<string, string> | null;
+    chance_of_rain: string | null;
 };
 
 const RAIN_EMOJI: Record<string, string> = {
