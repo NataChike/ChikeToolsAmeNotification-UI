@@ -32,7 +32,7 @@ export default function Dashboard() {
                 if (!setting?.city_code) { setLoading(false); return; }
                 console.log("setting",setting);
                 console.log("city_code", setting.city_code)
-                console.log("city_code", )
+                console.log("city_code", setting.city_code.toString)
 
                 // 都市名を取得（prefecture情報がないので city_code からキャッシュを引く）
                 const { data: weatherRow } = await supabase
