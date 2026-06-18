@@ -30,6 +30,7 @@ export default function Dashboard() {
 
                 const setting = await getNotificationSetting(token).catch(() => null);
                 if (!setting?.city_code) { setLoading(false); return; }
+                console.log("setting",setting);
 
                 // 都市名を取得（prefecture情報がないので city_code からキャッシュを引く）
                 const { data: weatherRow } = await supabase
@@ -37,7 +38,7 @@ export default function Dashboard() {
                     .select("*")
                     .eq("city_code", setting.city_code)
                     .maybeSingle();
-                console.log(weatherRow);
+                console.log("weatherRow",weatherRow);
                 if (weatherRow) setWeather(weatherRow);
 
                 // 都市名を特定（全都市リストから逆引き）
