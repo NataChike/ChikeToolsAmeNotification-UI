@@ -37,7 +37,7 @@ export default function Dashboard() {
                     .select("*")
                     .eq("city_code", setting.city_code)
                     .maybeSingle();
-
+                console.log(weatherRow);
                 if (weatherRow) setWeather(weatherRow);
 
                 // 都市名を特定（全都市リストから逆引き）
