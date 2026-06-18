@@ -7,7 +7,7 @@ export default function About() {
             {/* ヒーロー */}
             <section className="about-hero card p-4 mb-4 shadow-sm">
                 <div className="about-hero__icon mb-2">☔</div>
-                <h2 className="about-hero__title">ちけの雨通知</h2>
+                <h2 className="about-hero__title">アメノン（AmeNotification）</h2>
                 <p className="about-hero__sub text-muted">
                     雨の日を見逃さない。LINEに届く天気通知サービス。
                 </p>

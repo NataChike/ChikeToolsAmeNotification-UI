@@ -45,11 +45,10 @@ export default function Router() {
                 </>
             ) : (
                 <>
-                    <Route path="/" element={<Navigate to="/dashboard" replace />} />
-                    <Route path="/dashboard" element={<Dashboard />} />
+                    <Route path="/" element={<Dashboard />} />
                     <Route path="/setting" element={<Setting />} />
                     <Route path="/about" element={<About />} />
-                    <Route path="*" element={<Navigate to="/dashboard" replace />} />
+                    <Route path="*" element={<Navigate to="/" replace />} />
                 </>
             )}
         </Routes>
