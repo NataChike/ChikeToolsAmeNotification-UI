@@ -3,7 +3,7 @@ import "./WeatherCard.css";
 type Props = {
     label: string;
     telop: string | null;
-    chanceOfRain: Record<string, string> | null;
+    chance_of_rain: Record<string, string> | null;
 };
 
 const RAIN_EMOJI: Record<string, string> = {
@@ -22,7 +22,7 @@ function telopEmoji(telop: string): string {
     return "🌤️";
 }
 
-export default function WeatherCard({ label, telop, chanceOfRain }: Props) {
+export default function WeatherCard({ label, telop, chance_of_rain }: Props) {
     return (
         <div className="weather-card card text-center p-3 shadow-sm">
             <div className="weather-card__label text-muted small mb-1">{label}</div>
@@ -30,9 +30,9 @@ export default function WeatherCard({ label, telop, chanceOfRain }: Props) {
                 <>
                     <div className="weather-card__emoji fs-2">{telopEmoji(telop)}</div>
                     <div className="weather-card__telop fw-semibold">{telop}</div>
-                    {chanceOfRain && (
+                    {chance_of_rain && (
                         <div className="weather-card__rain mt-2">
-                            {Object.entries(chanceOfRain).map(([time, pct]) => (
+                            {Object.entries(chance_of_rain).map(([time, pct]) => (
                                 <span key={time} className="badge bg-info text-dark me-1">
                                     {time}: {pct}
                                 </span>

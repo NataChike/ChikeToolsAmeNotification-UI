@@ -43,7 +43,7 @@ export default function About() {
                 <h3 className="about-section-title">サービスについて</h3>
                 <div className="card p-4 shadow-sm">
                     <p>
-                        <strong>ちけの雨通知</strong>は、設定した地域の天気予報を毎日確認し、
+                        <strong>アメノン</strong>は、設定した地域の天気予報を毎日確認し、
                         雨が予報されている場合に<strong>LINE</strong>へ通知をお届けするサービスです。
                     </p>
                     <ul className="mb-0">

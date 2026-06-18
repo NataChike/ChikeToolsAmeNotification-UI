@@ -7,11 +7,11 @@ import { getCities } from "../../api/weather-api";
 
 type WeatherData = {
     today_telop: string | null;
-    today_chanceOfRain: Record<string, string> | null;
+    today_chance_of_rain: Record<string, string> | null;
     tomorrow_telop: string | null;
-    tomorrow_chanceOfRain: Record<string, string> | null;
+    tomorrow_chance_of_rain: Record<string, string> | null;
     day_after_tomorrow_telop: string | null;
-    day_after_tomorrow_chanceOfRain: Record<string, string> | null;
+    day_after_tomorrow_chance_of_rain: Record<string, string> | null;
 };
 
 export default function Dashboard() {
@@ -86,21 +86,21 @@ export default function Dashboard() {
                         <WeatherCard
                             label="今日"
                             telop={weather.today_telop}
-                            chanceOfRain={weather.today_chanceOfRain}
+                            chance_of_rain={weather.today_chance_of_rain}
                         />
                     </div>
                     <div className="col-12 col-md-4">
                         <WeatherCard
                             label="明日"
                             telop={weather.tomorrow_telop}
-                            chanceOfRain={weather.tomorrow_chanceOfRain}
+                            chance_of_rain={weather.tomorrow_chance_of_rain}
                         />
                     </div>
                     <div className="col-12 col-md-4">
                         <WeatherCard
                             label="明後日"
                             telop={weather.day_after_tomorrow_telop}
-                            chanceOfRain={weather.day_after_tomorrow_chanceOfRain}
+                            chance_of_rain={weather.day_after_tomorrow_chance_of_rain}
                         />
                     </div>
                 </div>
