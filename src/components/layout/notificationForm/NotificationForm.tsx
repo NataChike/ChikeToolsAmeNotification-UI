@@ -76,7 +76,7 @@ export default function NotificationForm({ token }: Props) {
                 <label className="form-label fw-semibold">通知タイミング</label>
                     <div className="form-check form-check-inline">
                         <input
-                            className="form-check-input"
+                            className="form-control form-check-input"
                             type="radio"
                             name="notifyDay"
                             id="notifyDay0"
