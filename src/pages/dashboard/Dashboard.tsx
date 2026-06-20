@@ -1,23 +1,21 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Dashboard.css";
 import WeatherCard from "../../components/layout/weatherCard/WeatherCard";
 import { supabase } from "../../lib/supabase";
 import { getNotificationSetting } from "../../api/notification-setting-api";
 import { getWeather, type Weather } from "../../api/weather-api";
 
-// type WeatherData = {
-//     today_telop: string | null;
-//     today_chance_of_rain: Record<string, string> | null;
-//     tomorrow_telop: string | null;
-//     tomorrow_chance_of_rain: Record<string, string> | null;
-//     day_after_tomorrow_telop: string | null;
-//     day_after_tomorrow_chance_of_rain: Record<string, string> | null;
-// };
+// LINE公式アカウントの情報
+const LINE_FRIEND_URL = import.meta.env.LINE_FRIEND_URL;
+const LINE_QR_URL = import.meta.env.LINE_QR_URL;
 
 export default function Dashboard() {
+    const navigate = useNavigate();
     const [weather, setWeather] = useState<Weather | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [showQr, setShowQr] = useState(false);
 
     useEffect(() => {
         const load = async () => {
@@ -29,26 +27,10 @@ export default function Dashboard() {
 
                 const setting = await getNotificationSetting(token).catch(() => null);
                 if (!setting?.city_code) { setLoading(false); return; }
-                console.log("setting",setting);
-                console.log("city_code", setting.city_code)
-                console.log("city_code", String(setting.city_code))
 
                 const weatherRow = await getWeather(setting.city_code);
-                console.log(weatherRow);
                 if (weatherRow) setWeather(weatherRow);
 
-                // 都市名を特定（全都市リストから逆引き）
-                // const allPrefRes = await fetch(
-                //     `${import.meta.env.VITE_API_BASE_URL}/api/ame-notification/place/prefectures`
-                // );
-                // if (allPrefRes.ok) {
-                //     const prefs: string[] = await allPrefRes.json();
-                //     for (const pref of prefs) {
-                //         const cities = await getCities(pref);
-                //         const found = cities.find((c) => c.city_code === setting.city_code);
-                //         if (found) { setCityName(found.city); break; }
-                //     }
-                // }
             } catch {
                 setError("天気情報の取得に失敗しました");
             } finally {
@@ -60,7 +42,16 @@ export default function Dashboard() {
 
     return (
         <div className="dashboard py-4">
-            <h2 className="mb-1">ダッシュボード</h2>
+            <div className="d-flex align-items-center justify-content-between mb-1">
+                <h2 className="mb-0">ダッシュボード</h2>
+                <button
+                    className="btn dashboard-setting-btn"
+                    onClick={() => navigate("/setting")}
+                >
+                    <i className="bi bi-gear-fill me-1" />
+                    通知設定
+                </button>
+            </div>
 
             {loading && (
                 <div className="text-center py-5">
@@ -104,6 +95,48 @@ export default function Dashboard() {
                     </div>
                 </>
             )}
+
+            {/* LINE友達追加 */}
+            <div className="dashboard-line card p-3 mt-4 shadow-sm">
+                <div className="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <div>
+                        <div className="dashboard-line__title">
+                            💬 LINE友達追加
+                        </div>
+                        <div className="dashboard-line__desc text-muted">
+                            友達を削除してしまった方はこちらから再登録できます
+                        </div>
+                    </div>
+                    <div className="d-flex gap-2">
+                        <a
+                            href={LINE_FRIEND_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn dashboard-line__btn"
+                        >
+                            <i className="bi bi-person-plus-fill me-1" />
+                            友達追加
+                        </a>
+                        <button
+                            className="btn dashboard-line__qr-btn"
+                            onClick={() => setShowQr(!showQr)}
+                        >
+                            <i className="bi bi-qr-code me-1" />
+                            QRコード
+                        </button>
+                    </div>
+                </div>
+                {showQr && (
+                    <div className="dashboard-line__qr mt-3 text-center">
+                        <img
+                            src={LINE_QR_URL}
+                            alt="LINE友達追加QRコード"
+                            className="dashboard-line__qr-img"
+                        />
+                        <p className="text-muted small mt-1">カメラで読み取って友達追加できます</p>
+                    </div>
+                )}
+            </div>
         </div>
     );
 }

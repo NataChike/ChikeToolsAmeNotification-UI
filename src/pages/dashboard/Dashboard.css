@@ -1,0 +1,49 @@
+.dashboard-setting-btn {
+    background-color: var(--subtle);
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-size: 0.875rem;
+}
+.dashboard-setting-btn:hover {
+    background-color: var(--border);
+    color: var(--text-h);
+}
+
+/* LINE友達追加 */
+.dashboard-line {
+    border: 1px solid #c5e8c5;
+    background-color: #f0faf0;
+}
+.dashboard-line__title {
+    font-weight: bold;
+    color: var(--text-h);
+    margin-bottom: 0.2rem;
+}
+.dashboard-line__desc {
+    font-size: 0.85rem;
+}
+.dashboard-line__btn {
+    background-color: #06c755;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+    font-size: 0.875rem;
+}
+.dashboard-line__btn:hover {
+    background-color: #05a847;
+    color: #fff;
+}
+.dashboard-line__qr-btn {
+    background-color: #fff;
+    color: #06c755;
+    border: 1px solid #06c755;
+    font-size: 0.875rem;
+}
+.dashboard-line__qr-btn:hover {
+    background-color: #f0faf0;
+}
+.dashboard-line__qr-img {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+}
