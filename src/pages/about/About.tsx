@@ -66,7 +66,7 @@ export default function About() {
                             </div>
                             <div className="card-body text-center">
                                 <img
-                                    src="/image/dashboard.png"
+                                    src="/ame-notification/image/dashboard.png"
                                     alt="ダッシュボード画面"
                                     className="about-image"
                                 />
@@ -81,7 +81,7 @@ export default function About() {
                             </div>
                             <div className="card-body text-center">
                                 <img
-                                    src="/image/line.PNG"
+                                    src="/ame-notification/image/line.PNG"
                                     alt="LINE通知画面"
                                     className="about-image"
                                 />
