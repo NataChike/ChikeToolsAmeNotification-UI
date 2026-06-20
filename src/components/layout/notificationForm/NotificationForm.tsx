@@ -73,8 +73,8 @@ export default function NotificationForm({ token }: Props) {
             />
 
             <div className="mb-3">
-                <label className="form-label fw-semibold">通知タイミング</label>
-                    <div className="form-check form-check-inline form-control">
+                <label className="form-label fw-semibold d-block">通知タイミング</label>
+                    <div className="form-check form-check-inline">
                         <input
                             className="form-check-input"
                             type="radio"
@@ -89,7 +89,7 @@ export default function NotificationForm({ token }: Props) {
                         </label>
                     </div>
 
-                    <div className="form-check form-check-inline form-control">
+                    <div className="form-check form-check-inline">
                         <input
                             className="form-check-input"
                             type="radio"
