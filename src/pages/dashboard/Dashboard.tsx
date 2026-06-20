@@ -3,7 +3,7 @@ import "./Dashboard.css";
 import WeatherCard from "../../components/layout/weatherCard/WeatherCard";
 import { supabase } from "../../lib/supabase";
 import { getNotificationSetting } from "../../api/notification-setting-api";
-import { getCities, getWeather, type Weather } from "../../api/weather-api";
+import { getWeather, type Weather } from "../../api/weather-api";
 
 // type WeatherData = {
 //     today_telop: string | null;
@@ -15,7 +15,6 @@ import { getCities, getWeather, type Weather } from "../../api/weather-api";
 // };
 
 export default function Dashboard() {
-    const [cityName, setCityName] = useState<string | null>(null);
     const [weather, setWeather] = useState<Weather | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
