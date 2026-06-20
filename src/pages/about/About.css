@@ -42,87 +42,34 @@
     font-size: 2rem;
 }
 
-/* モックアップ */
-.about-mockup {
-    overflow: hidden;
+/* 画面イメージ */
+.about-image-card {
     border: 1px solid var(--border);
-}
-.about-mockup__label {
-    background: var(--subtle);
-    padding: 0.5rem 1rem;
-    font-size: 0.8rem;
-    font-weight: bold;
-    color: var(--muted);
-    border-bottom: 1px solid var(--border);
-}
-.about-mockup__screen {
-    padding: 1rem;
-    background: var(--bg);
-    min-height: 140px;
-}
-.about-mockup__header {
-    font-weight: bold;
-    margin-bottom: 0.75rem;
-    color: var(--text-h);
-    font-size: 0.9rem;
-}
-.about-mockup__row {
-    display: flex;
-    gap: 0.5rem;
-}
-.about-mockup__card {
-    flex: 1;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 0.5rem;
-    text-align: center;
-}
-.about-mockup__card-label {
-    font-size: 0.7rem;
-    color: var(--muted);
-}
-.about-mockup__card-icon {
-    font-size: 1.4rem;
-    margin: 0.2rem 0;
-}
-.about-mockup__card-telop {
-    font-size: 0.75rem;
-    font-weight: bold;
-    color: var(--text-h);
 }
 
-/* LINEモックアップ */
-.about-mockup__screen--line {
-    background: #dff5e0;
-}
-.about-mockup__line-header {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.85rem;
-    font-weight: bold;
-    color: #1a7a3a;
-    margin-bottom: 0.75rem;
-}
-.about-mockup__line-icon {
-    font-size: 1.2rem;
-}
-.about-mockup__bubble {
-    background: #ffffff;
-    border-radius: 0 12px 12px 12px;
+.about-image-title {
+    background: var(--subtle);
     padding: 0.75rem 1rem;
-    font-size: 0.875rem;
+    font-size: 0.9rem;
+    font-weight: bold;
     color: var(--text-h);
-    max-width: 85%;
-    line-height: 1.6;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    text-align: center;
+    border-bottom: 1px solid var(--border);
 }
-.about-mockup__bubble-time {
-    display: block;
-    margin-top: 0.25rem;
-    font-size: 0.8rem;
-    color: var(--muted);
+
+.about-image-wrapper {
+    padding: 1.5rem;
+    text-align: center;
+    background: var(--panel);
+}
+
+.about-image {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    border-radius: 24px;
+    border: 6px solid #222;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 }
 
 /* ステップ */

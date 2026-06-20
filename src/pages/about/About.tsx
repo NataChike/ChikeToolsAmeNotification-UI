@@ -57,41 +57,34 @@ export default function About() {
             {/* 画面イメージ */}
             <section className="mb-4">
                 <h3 className="about-section-title">画面イメージ</h3>
+
                 <div className="row g-3">
                     <div className="col-12 col-md-6">
-                        <div className="about-mockup card shadow-sm">
-                            <div className="about-mockup__label">ダッシュボード画面</div>
-                            <div className="about-mockup__screen">
-                                <div className="about-mockup__header">☀️ 今日の天気</div>
-                                <div className="about-mockup__row">
-                                    {[
-                                        { label: "今日", icon: "🌧️", telop: "雨" },
-                                        { label: "明日", icon: "⛅", telop: "曇り" },
-                                        { label: "明後日", icon: "☀️", telop: "晴れ" },
-                                    ].map(({ label, icon, telop }) => (
-                                        <div className="about-mockup__card" key={label}>
-                                            <div className="about-mockup__card-label">{label}</div>
-                                            <div className="about-mockup__card-icon">{icon}</div>
-                                            <div className="about-mockup__card-telop">{telop}</div>
-                                        </div>
-                                    ))}
-                                </div>
+                        <div className="card shadow-sm h-100">
+                            <div className="card-header">
+                                ダッシュボード画面
+                            </div>
+                            <div className="card-body text-center">
+                                <img
+                                    src="/image/dashboard.png"
+                                    alt="ダッシュボード画面"
+                                    className="about-image"
+                                />
                             </div>
                         </div>
                     </div>
+
                     <div className="col-12 col-md-6">
-                        <div className="about-mockup card shadow-sm">
-                            <div className="about-mockup__label">LINE通知イメージ</div>
-                            <div className="about-mockup__screen about-mockup__screen--line">
-                                <div className="about-mockup__line-header">
-                                    <span className="about-mockup__line-icon">🤖</span>
-                                    <span>ちけの雨通知Bot</span>
-                                </div>
-                                <div className="about-mockup__bubble">
-                                    ☔ 雨予報です！<br />
-                                    今日は傘を忘れずに！<br />
-                                    <span className="about-mockup__bubble-time">T06:00〜T12:00: 60%</span>
-                                </div>
+                        <div className="card shadow-sm h-100">
+                            <div className="card-header">
+                                LINE通知イメージ
+                            </div>
+                            <div className="card-body text-center">
+                                <img
+                                    src="/image/line.PNG"
+                                    alt="LINE通知画面"
+                                    className="about-image"
+                                />
                             </div>
                         </div>
                     </div>
