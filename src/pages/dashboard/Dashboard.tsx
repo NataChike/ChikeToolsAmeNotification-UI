@@ -34,28 +34,22 @@ export default function Dashboard() {
                 console.log("city_code", setting.city_code)
                 console.log("city_code", String(setting.city_code))
 
-                // 都市名を取得（prefecture情報がないので city_code からキャッシュを引く）
-                // const { data: weatherRow } = await supabase
-                //     .from("weather_cache")
-                //     .select("*")
-                //     .maybeSingle();
-                // console.log("weatherRow",weatherRow);
                 const weatherRow = await getWeather(setting.city_code);
                 console.log(weatherRow);
                 if (weatherRow) setWeather(weatherRow);
 
                 // 都市名を特定（全都市リストから逆引き）
-                const allPrefRes = await fetch(
-                    `${import.meta.env.VITE_API_BASE_URL}/api/ame-notification/place/prefectures`
-                );
-                if (allPrefRes.ok) {
-                    const prefs: string[] = await allPrefRes.json();
-                    for (const pref of prefs) {
-                        const cities = await getCities(pref);
-                        const found = cities.find((c) => c.city_code === setting.city_code);
-                        if (found) { setCityName(found.city); break; }
-                    }
-                }
+                // const allPrefRes = await fetch(
+                //     `${import.meta.env.VITE_API_BASE_URL}/api/ame-notification/place/prefectures`
+                // );
+                // if (allPrefRes.ok) {
+                //     const prefs: string[] = await allPrefRes.json();
+                //     for (const pref of prefs) {
+                //         const cities = await getCities(pref);
+                //         const found = cities.find((c) => c.city_code === setting.city_code);
+                //         if (found) { setCityName(found.city); break; }
+                //     }
+                // }
             } catch {
                 setError("天気情報の取得に失敗しました");
             } finally {
@@ -68,7 +62,6 @@ export default function Dashboard() {
     return (
         <div className="dashboard py-4">
             <h2 className="mb-1">ダッシュボード</h2>
-            {cityName && <p className="text-muted mb-4">📍 {cityName}の天気</p>}
 
             {loading && (
                 <div className="text-center py-5">
@@ -85,29 +78,32 @@ export default function Dashboard() {
             )}
 
             {weather && (
-                <div className="row g-3">
-                    <div className="col-12 col-md-4">
-                        <WeatherCard
-                            label="今日"
-                            telop={weather.today_telop}
-                            chance_of_rain={weather.today_chance_of_rain}
-                        />
+                <>
+                    <p className="text-muted mb-4">📍 {weather?.prefecture} {weather?.city}の天気</p>
+                    <div className="row g-3">
+                        <div className="col-12 col-md-4">
+                            <WeatherCard
+                                label="今日"
+                                telop={weather.today_telop}
+                                chance_of_rain={weather.today_chance_of_rain}
+                            />
+                        </div>
+                        <div className="col-12 col-md-4">
+                            <WeatherCard
+                                label="明日"
+                                telop={weather.tomorrow_telop}
+                                chance_of_rain={weather.tomorrow_chance_of_rain}
+                            />
+                        </div>
+                        <div className="col-12 col-md-4">
+                            <WeatherCard
+                                label="明後日"
+                                telop={weather.day_after_tomorrow_telop}
+                                chance_of_rain={weather.day_after_tomorrow_chance_of_rain}
+                            />
+                        </div>
                     </div>
-                    <div className="col-12 col-md-4">
-                        <WeatherCard
-                            label="明日"
-                            telop={weather.tomorrow_telop}
-                            chance_of_rain={weather.tomorrow_chance_of_rain}
-                        />
-                    </div>
-                    <div className="col-12 col-md-4">
-                        <WeatherCard
-                            label="明後日"
-                            telop={weather.day_after_tomorrow_telop}
-                            chance_of_rain={weather.day_after_tomorrow_chance_of_rain}
-                        />
-                    </div>
-                </div>
+                </>
             )}
         </div>
     );

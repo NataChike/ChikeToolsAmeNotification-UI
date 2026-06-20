@@ -12,6 +12,8 @@ export type City = {
 };
 
 export type Weather = {
+    prefecture: string;
+    city: string;
     today_telop: string;
     tomorrow_telop: string;
     day_after_tomorrow_telop: string;
