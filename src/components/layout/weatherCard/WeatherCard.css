@@ -1,0 +1,25 @@
+.weather-card__rain {
+    text-align: left;
+    font-size: 0.8rem;
+}
+
+.weather-card__rain-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+.weather-card__rain-row:last-child {
+    border-bottom: none;
+}
+
+.weather-card__rain-time {
+    color: var(--muted);
+}
+
+.weather-card__rain-pct {
+    font-weight: bold;
+    color: var(--accent);
+}
