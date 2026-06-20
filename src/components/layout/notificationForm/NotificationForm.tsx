@@ -74,14 +74,35 @@ export default function NotificationForm({ token }: Props) {
 
             <div className="mb-3">
                 <label className="form-label fw-semibold">通知タイミング</label>
-                <select
-                    className="form-select"
-                    value={notifyDay}
-                    onChange={(e) => setNotifyDay(Number(e.target.value))}
-                >
-                    <option value={0}>当日</option>
-                    <option value={1}>前日</option>
-                </select>
+                    <div className="form-check form-check-inline">
+                        <input
+                            className="form-check-input"
+                            type="radio"
+                            name="notifyDay"
+                            id="notifyDay0"
+                            value="0"
+                            checked={notifyDay === 0}
+                            onChange={() => setNotifyDay(0)}
+                        />
+                        <label className="form-check-label" htmlFor="notifyDay0">
+                            当日
+                        </label>
+                    </div>
+
+                    <div className="form-check form-check-inline">
+                        <input
+                            className="form-check-input"
+                            type="radio"
+                            name="notifyDay"
+                            id="notifyDay1"
+                            value="1"
+                            checked={notifyDay === 1}
+                            onChange={() => setNotifyDay(1)}
+                        />
+                        <label className="form-check-label" htmlFor="notifyDay1">
+                            前日
+                        </label>
+                    </div>
             </div>
 
             <div className="mb-3">

@@ -23,8 +23,6 @@ export default function LocationSelector({
     onCityChange,
 }: Props) {
     const { prefectures, cities, loading, fetchPrefectures, fetchCities } = useWeather();
-    // const [prefInput, setPrefInput] = useState("");
-    // const [cityInput, setCityInput] = useState("");
 
     useEffect(() => {
         fetchPrefectures();
@@ -54,32 +52,6 @@ export default function LocationSelector({
             (option) => option.value === String(selectedCityCode)
         ) ?? null;
 
-    // // 親からの初期値を入力欄に反映
-    // useEffect(() => {
-    //     setPrefInput(selectedPrefecture);
-    // }, [selectedPrefecture]);
-
-    // useEffect(() => {
-    //     if (!selectedCityCode) return;
-    //     const city = cities.find((c) => String(c.city_code) === String(selectedCityCode));
-    //     if (city) setCityInput(city.city);
-    // }, [selectedCityCode, cities]);
-
-    // const handlePrefChange = (value: string) => {
-    //     setPrefInput(value);
-    //     // datalistの選択肢と一致したら確定
-    //     if (prefectures.includes(value)) {
-    //         onPrefectureChange(value);
-    //         setCityInput("");
-    //     }
-    // };
-
-    // const handleCityChange = (value: string) => {
-    //     setCityInput(value);
-    //     const city = cities.find((c) => c.city === value);
-    //     if (city) onCityChange(city);
-    // };
-
     return (
         <div className="location-selector">
             <div className="mb-2">
@@ -98,19 +70,6 @@ export default function LocationSelector({
                         isSearchable
                         noOptionsMessage={() => "候補がありません"}
                     />
-                {/* <input
-                    className="form-control"
-                    list="prefecture-list"
-                    value={prefInput}
-                    onChange={(e) => handlePrefChange(e.target.value)}
-                    placeholder="都道府県を入力または選択"
-                    disabled={loading}
-                />
-                <datalist id="prefecture-list">
-                    {prefectures.map((pref) => (
-                        <option key={pref} value={pref} />
-                    ))}
-                </datalist> */}
             </div>
 
             <div className="mb-2">
@@ -120,12 +79,10 @@ export default function LocationSelector({
                         value={selectedCityOption}
                         onChange={(option) => {
                             if (!option) return;
-
                             const city = cities.find(
                                 (c) =>
                                     String(c.city_code) === option.value
                             );
-
                             if (city) {
                                 onCityChange(city);
                             }
@@ -137,19 +94,6 @@ export default function LocationSelector({
                         isSearchable
                         noOptionsMessage={() => "候補がありません"}
                     />
-                {/* <input
-                    className="form-control"
-                    list="city-list"
-                    value={cityInput}
-                    onChange={(e) => handleCityChange(e.target.value)}
-                    placeholder="市区町村を入力または選択"
-                    disabled={!selectedPrefecture || loading}
-                />
-                <datalist id="city-list">
-                    {cities.map((city) => (
-                        <option key={city.city_code} value={city.city} />
-                    ))}
-                </datalist> */}
             </div>
         </div>
     );
