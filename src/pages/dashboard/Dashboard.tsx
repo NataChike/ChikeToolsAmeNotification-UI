@@ -7,9 +7,10 @@ import { getNotificationSetting } from "../../api/notification-setting-api";
 import { getWeather, type Weather } from "../../api/weather-api";
 
 // LINE公式アカウントの情報
-const LINE_FRIEND_URL = import.meta.env.LINE_FRIEND_URL;
-const LINE_QR_URL = import.meta.env.LINE_QR_URL;
-
+// const LINE_FRIEND_URL = import.meta.env.LINE_FRIEND_URL;
+// const LINE_QR_URL = import.meta.env.LINE_QR_URL;
+const LINE_FRIEND_URL = "https://lin.ee/PL4YAQY";
+const LINE_QR_URL = "https://qr-official.line.me/gs/M_158ysaur_GW.png?oat_content=qr";
 export default function Dashboard() {
     const navigate = useNavigate();
     const [weather, setWeather] = useState<Weather | null>(null);
