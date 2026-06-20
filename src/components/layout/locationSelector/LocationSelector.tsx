@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Select from "react-select";
 import "./LocationSelector.css";
 import { useWeather } from "../../../hooks/useWeather";
