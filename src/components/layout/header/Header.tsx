@@ -91,6 +91,11 @@ export default function Header() {
                         <a href="https://chiketools.com/login">ログイン</a>
                     )}
 
+                    <a href="https://chiketools.com/blog/tool_info/ame-notification-release/">
+                        <i className="bi bi-question-circle-fill"></i>
+                        ツール説明
+                    </a>
+
                     <a href="https://chiketools.com/manager-profile">
                         <i className="bi bi-person-circle"></i>
                         管理者プロフィール

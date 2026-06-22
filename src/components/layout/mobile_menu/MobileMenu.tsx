@@ -52,6 +52,14 @@ export default function MobileMenu({
                             <a href="https://chiketools.com/login" onClick={onClose}>ログイン</a>
                         </li>
                     )}
+
+                    <li>
+                        <a href="https://chiketools.com/blog/tool_info/ame-notification-release/">
+                            <i className="bi bi-question-circle-fill"></i>
+                            ツール説明
+                        </a>
+                    </li>
+
                     <li>
                         <a href="https://chiketools.com/manager-profile">
                             <i className="bi bi-person-circle"></i>
