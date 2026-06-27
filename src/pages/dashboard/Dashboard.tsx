@@ -64,7 +64,7 @@ export default function Dashboard() {
             {!loading && !weather && !error && (
                 <div className="alert alert-info">
                     通知設定から地域を設定すると、ここに天気が表示されます。<br />
-                    ※通知設定を変更した直後は天気が表示されない可能性があります。10分後には表示されるので、お待ちください。
+                    ※通知設定を変更した直後は天気が表示されない可能性があります。1分後には表示されるので、お待ちください。
                 </div>
             )}
 
