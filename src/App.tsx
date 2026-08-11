@@ -5,6 +5,7 @@ import SidebarRight from "./components/layout/sidebar_right/SidebarRight";
 import Router from "./Router";
 import "./styles/global.css";
 import "./styles/Responsive.css";
+import Induction from "./components/layout/induction/Induction";
 
 
 
@@ -14,6 +15,7 @@ export default function App() {
     <>
         <div className="d-flex flex-column min-vh-100">
           <Header />
+          <Induction />
           <main className="container-fluid flex-grow-1 row">
             <SidebarLeft />
             <div className="col-lg-8 col-12">
