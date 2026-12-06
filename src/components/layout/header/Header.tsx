@@ -88,7 +88,7 @@ export default function Header() {
                             </span>
                         </>
                     ) : (
-                        <a href="https://chiketools.com/login">ログイン</a>
+                        <a href={`https://chiketools.com/login?redirect=${encodeURIComponent("https://chiketools.com/ame-notification")}`}>ログイン</a>
                     )}
 
                     <a href="https://chiketools.com/blog/tool_info/ame-notification-release/">
